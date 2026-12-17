@@ -256,11 +256,11 @@ void Ut_VrefBuf_Task_NoPeriodicWork_DoesNothing( void )
 /**
  * \brief   VrefBuf_Get_DefaultConfig() fills default configuration.
  *
- * \details Reads default configuration, then calls the function with NULL.
+ * \details Reads default configuration, then calls the function with VREFBUF_NULL_PTR.
  *
  * \par Expected results
  * - VREFBUF_REQUEST_OK, buffer mode, 2.5 V, factory trimming kept (unused), timeout 100000 read-backs.
- * - NULL pointer: VREFBUF_REQUEST_ERROR.
+ * - VREFBUF_NULL_PTR pointer: VREFBUF_REQUEST_ERROR.
  */
 void Ut_VrefBuf_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -274,7 +274,7 @@ void Ut_VrefBuf_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_EQUAL_UINT8( VREFBUF_TRIMMING_UNUSED, config.Trimming );
     TEST_ASSERT_EQUAL_UINT32( UT_VREFBUF_DEFAULT_TIMEOUT_CNT, config.StartTimeout );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_DefaultConfig( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without VREFBUF" );
 #endif
@@ -581,9 +581,9 @@ void Ut_VrefBuf_Init_Repeated_AppliesNewConfiguration( void )
 
 
 /**
- * \brief   VrefBuf_Init() rejects NULL configuration.
+ * \brief   VrefBuf_Init() rejects VREFBUF_NULL_PTR configuration.
  *
- * \details Calls VrefBuf_Init() with NULL pointer.
+ * \details Calls VrefBuf_Init() with VREFBUF_NULL_PTR pointer.
  *
  * \par Expected results
  * - VREFBUF_REQUEST_ERROR, RCC not called, registers untouched, module not initialized.
@@ -593,7 +593,7 @@ void Ut_VrefBuf_Init_NullConfig_ReturnsErrorWithoutAccess( void )
 #if defined(VREFBUF)
     VREFBUF->CSR = UT_VREFBUF_CSR_PATTERN;
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Init( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Init( VREFBUF_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( UT_VREFBUF_CSR_PATTERN, VREFBUF->CSR );
     UtVrefBuf_Check_State( VREFBUF_STATE_CNT );
@@ -1286,9 +1286,9 @@ void Ut_VrefBuf_Get_Mode_HoldMode_ReturnsErrorValueUnchanged( void )
 
 
 /**
- * \brief   VrefBuf_Get_Mode() rejects NULL and the not initialized module.
+ * \brief   VrefBuf_Get_Mode() rejects VREFBUF_NULL_PTR and the not initialized module.
  *
- * \details Reads the mode into NULL (initialized module), then into a variable before the initialization.
+ * \details Reads the mode into VREFBUF_NULL_PTR (initialized module), then into a variable before the initialization.
  *
  * \par Expected results
  * - VREFBUF_REQUEST_ERROR both times, the variable is not changed.
@@ -1303,7 +1303,7 @@ void Ut_VrefBuf_Get_Mode_NullOrNotInitialized_ReturnsError( void )
 
     UtVrefBuf_Init_Module( VREFBUF_MODE_HIGH_IMPEDANCE, VREFBUF_VOLTAGE_2_5V );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Mode( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Mode( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without VREFBUF" );
 #endif
@@ -1627,9 +1627,9 @@ void Ut_VrefBuf_Get_Voltage_AllValues_ReturnsLevelOrError( void )
 
 
 /**
- * \brief   VrefBuf_Get_Voltage() rejects NULL and the not initialized module.
+ * \brief   VrefBuf_Get_Voltage() rejects VREFBUF_NULL_PTR and the not initialized module.
  *
- * \details Reads the level before the initialization, then into NULL.
+ * \details Reads the level before the initialization, then into VREFBUF_NULL_PTR.
  *
  * \par Expected results
  * - VREFBUF_REQUEST_ERROR both times, the variable is not changed.
@@ -1644,7 +1644,7 @@ void Ut_VrefBuf_Get_Voltage_NullOrNotInitialized_ReturnsError( void )
 
     UtVrefBuf_Init_Module( VREFBUF_MODE_HIGH_IMPEDANCE, VREFBUF_VOLTAGE_2_5V );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Voltage( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Voltage( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without VREFBUF" );
 #endif
@@ -1695,9 +1695,9 @@ void Ut_VrefBuf_Get_State_AllModes_ReturnsOffStartingReady( void )
 
 
 /**
- * \brief   VrefBuf_Get_State() rejects NULL and the not initialized module.
+ * \brief   VrefBuf_Get_State() rejects VREFBUF_NULL_PTR and the not initialized module.
  *
- * \details Reads the state before the initialization, then into NULL.
+ * \details Reads the state before the initialization, then into VREFBUF_NULL_PTR.
  *
  * \par Expected results
  * - VREFBUF_REQUEST_ERROR both times, the variable is not changed.
@@ -1714,7 +1714,7 @@ void Ut_VrefBuf_Get_State_NullOrNotInitialized_ReturnsError( void )
 
     UtVrefBuf_Init_Module( VREFBUF_MODE_HIGH_IMPEDANCE, VREFBUF_VOLTAGE_2_5V );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_State( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_State( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without VREFBUF" );
 #endif
@@ -1831,12 +1831,13 @@ void Ut_VrefBuf_Set_Trimming_NotInitialized_ReturnsErrorWithoutWrite( void )
 
 
 /**
- * \brief   VrefBuf_Get_Trimming() returns the code of the register and rejects NULL.
+ * \brief   VrefBuf_Get_Trimming() returns the code of the register and rejects VREFBUF_NULL_PTR.
  *
- * \details Reads the trimming before the initialization, then after it (factory code preset), then into NULL.
+ * \details Reads the trimming before the initialization, then after it (factory code preset), then into
+ *          VREFBUF_NULL_PTR.
  *
  * \par Expected results
- * - Before the initialization and for NULL: VREFBUF_REQUEST_ERROR, the variable is not changed.
+ * - Before the initialization and for VREFBUF_NULL_PTR: VREFBUF_REQUEST_ERROR, the variable is not changed.
  * - Initialized: VREFBUF_REQUEST_OK and the factory code (reserved bits of CCR are not part of the code).
  */
 void Ut_VrefBuf_Get_Trimming_ReturnsRegisterCode( void )
@@ -1854,7 +1855,7 @@ void Ut_VrefBuf_Get_Trimming_ReturnsRegisterCode( void )
     TEST_ASSERT_EQUAL( VREFBUF_REQUEST_OK, VrefBuf_Get_Trimming( &trimming ) );
     TEST_ASSERT_EQUAL_UINT8( UT_VREFBUF_TRIM_FACTORY, trimming );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Trimming( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Trimming( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without VREFBUF" );
 #endif
@@ -2081,7 +2082,7 @@ void Ut_VrefBuf_NoPeripheral_InitDeinitDefaultConfig_ReturnError( void )
     config.StartTimeout = UT_VREFBUF_SENTINEL_TIMEOUT;
 
     TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Init( &config ) );
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Init( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Init( VREFBUF_NULL_PTR ) );
     TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Deinit() );
     TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_DefaultConfig( &config ) );
 
@@ -2126,7 +2127,7 @@ void Ut_VrefBuf_NoPeripheral_Setters_ReturnError( void )
  *          VrefBuf_Get_Trimming() (the lines with the peripheral ignore the test).
  *
  * \par Expected results
- * - VREFBUF_REQUEST_ERROR for every function, the output variables are not changed, also for NULL.
+ * - VREFBUF_REQUEST_ERROR for every function, the output variables are not changed, also for VREFBUF_NULL_PTR.
  */
 void Ut_VrefBuf_NoPeripheral_Getters_ReturnErrorValueUnchanged( void )
 {
@@ -2146,10 +2147,10 @@ void Ut_VrefBuf_NoPeripheral_Getters_ReturnErrorValueUnchanged( void )
     TEST_ASSERT_EQUAL( VREFBUF_STATE_CNT, state );
     TEST_ASSERT_EQUAL_UINT8( VREFBUF_TRIMMING_UNUSED, trimming );
 
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Mode( NULL ) );
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Voltage( NULL ) );
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_State( NULL ) );
-    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Trimming( NULL ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Mode( VREFBUF_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Voltage( VREFBUF_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_State( VREFBUF_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( VREFBUF_REQUEST_ERROR, VrefBuf_Get_Trimming( VREFBUF_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU with VREFBUF" );
 #endif
