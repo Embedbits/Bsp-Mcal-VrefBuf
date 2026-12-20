@@ -240,7 +240,7 @@ void VrefBuf_Task( void )
  *        step (clock, reset, read-back, ready flag not set within the timeout) deinitializes
  *        the module (\ref VrefBuf_Deinit) and returns \ref VREFBUF_REQUEST_ERROR.
  *
- * \param vrefBufConfig [in]: Pointer to VREFBUF configuration, see \ref vrefBuf_Config_t. Must not be NULL.
+ * \param vrefBufConfig [in]: Pointer to VREFBUF configuration, see \ref vrefBuf_Config_t. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
@@ -335,7 +335,7 @@ vrefBuf_RequestState_t VrefBuf_Deinit( void )
  * Default configuration: buffer mode, voltage level 2.5 V (reset level), factory trimming,
  * start-up timeout of 100000 read-backs of the ready flag.
  *
- * \param vrefBufConfig [out]: Pointer to store default configuration. Must not be NULL.
+ * \param vrefBufConfig [out]: Pointer to store default configuration. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
@@ -424,7 +424,7 @@ vrefBuf_RequestState_t VrefBuf_Set_Mode( vrefBuf_Mode_t mode )
  *
  * \pre   The module shall be initialized by \ref VrefBuf_Init; otherwise \ref VREFBUF_REQUEST_ERROR.
  *
- * \param vrefBufMode [out]: Pointer to store the mode. Must not be NULL.
+ * \param vrefBufMode [out]: Pointer to store the mode. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
@@ -510,7 +510,7 @@ vrefBuf_RequestState_t VrefBuf_Set_Voltage( vrefBuf_Voltage_t voltage )
  * \pre   The module shall be initialized by \ref VrefBuf_Init; otherwise \ref VREFBUF_REQUEST_ERROR.
  *        A reserved value of the field VRS returns \ref VREFBUF_REQUEST_ERROR.
  *
- * \param vrefBufVoltage [out]: Pointer to store the voltage level. Must not be NULL.
+ * \param vrefBufVoltage [out]: Pointer to store the voltage level. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
@@ -547,7 +547,7 @@ vrefBuf_RequestState_t VrefBuf_Get_Voltage( vrefBuf_Voltage_t * const vrefBufVol
  *
  * \pre   The module shall be initialized by \ref VrefBuf_Init; otherwise \ref VREFBUF_REQUEST_ERROR.
  *
- * \param vrefBufState [out]: Pointer to store the state. Must not be NULL.
+ * \param vrefBufState [out]: Pointer to store the state. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
@@ -620,7 +620,7 @@ vrefBuf_RequestState_t VrefBuf_Set_Trimming( vrefBuf_Trimming_t trimming )
  *
  * \pre   The module shall be initialized by \ref VrefBuf_Init; otherwise \ref VREFBUF_REQUEST_ERROR.
  *
- * \param vrefBufTrimming [out]: Pointer to store the trimming code. Must not be NULL.
+ * \param vrefBufTrimming [out]: Pointer to store the trimming code. Must not be VREFBUF_NULL_PTR.
  *
  * \return Function processing state. Returns \ref VREFBUF_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref VREFBUF_REQUEST_ERROR.
